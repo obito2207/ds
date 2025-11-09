@@ -1,0 +1,41 @@
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+def isOperator(c):
+    return c in "+-*/"
+def constructTree(prefix):
+    stack = []
+    for c in reversed(prefix):
+        node = Node(c)
+        if isOperator(c):
+            node.left = stack.pop()
+            node.right = stack.pop()
+        stack.append(node)
+    return stack[-1]
+def postorder_non_recursive(root):
+    if root is None:
+        return
+    stack1, stack2 = [root], []
+    while stack1:
+        node = stack1.pop()
+        stack2.append(node)
+        if node.left:
+            stack1.append(node.left)
+        if node.right:
+            stack1.append(node.right)
+    print("Postorder Traversal:", end=" ")
+    while stack2:
+        print(stack2.pop().value, end=" ")
+def deleteTree(root):
+    if root:
+        deleteTree(root.left)
+        deleteTree(root.right)
+        root.left = root.right = None
+expr ="+-a*bc/def"
+print("expression:-",expr)
+root =constructTree(expr)
+postorder_non_recursive(root)
+deleteTree(root)
+print("\nTree deleted successfully!")

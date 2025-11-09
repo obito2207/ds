@@ -1,0 +1,33 @@
+def linear_search(accounts, target):
+    for i in range(len(accounts)):
+        if accounts[i] == target:
+            return i
+    return -1
+def binary_search(accounts, target):
+    accounts.sort()
+    low = 0
+    high = len(accounts) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if accounts[mid] == target:
+            return mid
+        elif accounts[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+accounts = [105, 101, 108, 102, 110]
+target_id = int(input("Enter Account ID to search: "))
+# Linear Search
+print("\nUsing Linear Search:")
+pos = linear_search(accounts, target_id)
+if pos != -1:
+    print(f"Account ID {target_id} found at position {pos}")
+else:
+    print("Account ID not found")
+print("\nUsing Binary Search (on sorted list):")
+pos = binary_search(accounts, target_id)
+if pos != -1:
+    print(f"Account ID {target_id} found at position {pos}")
+else:
+    print("Account ID not found")

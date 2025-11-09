@@ -1,0 +1,68 @@
+class Node:
+    def __init__(self, city, population):
+        self.city = city
+        self.population = population
+        self.left = None
+        self.right = None
+def insert(root, city, population):
+    if root is None:
+        return Node(city, population)
+    if city < root.city:
+        root.left = insert(root.left, city, population)
+    elif city > root.city:
+        root.right = insert(root.right, city, population)
+    return root
+def search(root, city):
+    if root is None or root.city == city:
+        return root
+    if city < root.city:
+        return search(root.left, city)
+    return search(root.right, city)
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(f"{root.city} - Population: {root.population}")
+        inorder(root.right)
+def delete(root, city):
+    if root is None:
+        return root
+    if city < root.city:
+        root.left = delete(root.left, city)
+    elif city > root.city:
+        root.right = delete(root.right, city)
+    else:
+        if root.left is None:
+            return root.right
+        elif root.right is None:
+            return root.left
+        temp = minValueNode(root.right)
+        root.city, root.population = temp.city, temp.population
+        root.right = delete(root.right, temp.city)
+    return root
+def minValueNode(node):
+    current = node
+    while current.left:
+        current = current.left
+    return current
+root = None
+while True:
+    print("\n1. Add City\n2. Search City\n3. Delete City\n4. Display Cities (A-Z)\n5. Exit")
+    ch = int(input("Enter your choice: "))
+    if ch == 1:
+        city = input("Enter city name: ")
+        pop = int(input("Enter population: "))
+        root = insert(root, city, pop)
+    elif ch == 2:
+        city = input("Enter city name to search: ")
+        res = search(root, city)
+        print(f"Found: {res.city}, Population: {res.population}" if res else "City not found!")
+    elif ch == 3:
+        city = input("Enter city name to delete: ")
+        root = delete(root, city)
+    elif ch == 4:
+        print("Cities in Alphabetical Order:")
+        inorder(root)
+    elif ch == 5:
+        break
+    else:
+        print("Invalid choice!")

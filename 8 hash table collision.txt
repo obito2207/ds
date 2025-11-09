@@ -1,0 +1,49 @@
+size = 10
+table = [None] * size
+def hash_func(key):
+    return key % size
+def insert(key, value):
+    h = hash_func(key)
+    while table[h] is not None and table[h][0] != key:
+        h = (h + 1) % size
+    table[h] = (key, value)
+def search(key):
+    h = hash_func(key)
+    for _ in range(size):
+        if table[h] is None:
+            return None
+        if table[h][0] == key:
+            return table[h][1]
+        h = (h + 1) % size
+    return None
+def delete(key):
+    h = hash_func(key)
+    for _ in range(size):
+        if table[h] is None:
+            return
+        if table[h][0] == key:
+            table[h] = None
+            return
+        h = (h + 1) % size
+def display():
+    for i in range(size):
+        print("index",i, ":", table[i])
+while True:
+    print("\n1. Insert\n2. Search\n3. Delete\n4. Display\n5. Exit")
+    ch = int(input("Enter your choice: "))
+    if ch == 1:
+        k = int(input("Enter key: "))
+        v = input("Enter value: ")
+        insert(k, v)
+    elif ch == 2:
+        k = int(input("Enter key to search: "))
+        print("Value:", search(k))
+    elif ch == 3:
+        k = int(input("Enter key to delete: "))
+        delete(k)
+    elif ch == 4:
+        display()
+    elif ch == 5:
+        break
+    else:
+        print("Invalid choice!")

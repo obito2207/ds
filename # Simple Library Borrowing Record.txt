@@ -1,0 +1,62 @@
+# Simple Library Borrowing Record System.
+library = {
+    "101": "Python Programming",
+    "102": "Data Structures",
+    "103": "Machine Learning",
+    "104": "Web Development"}
+borrow_records = {}
+def display_books():
+    print("\nAvailable Books:")
+    for id, name in library.items():
+        print(f"{id}: {name}")
+def borrow_book():
+    display_books()
+    book_id = input("\nEnter Book ID to borrow: ")
+    if book_id in library:
+        name = input("Enter your name: ")
+        borrow_records[book_id] = name
+        print(f"{library[book_id]} has been borrowed by {name}.")
+        del library[book_id]
+    else:
+        print("Book not available or already borrowed!")
+def return_book():
+    print("\nBorrowed Books:")
+    for id, name in borrow_records.items():
+        print(f"{id}: Borrowed by {name}")
+    book_id = input("\nEnter Book ID to return: ")
+    if book_id in borrow_records:
+        book_name = input("Enter book name to confirm return: ")
+        library[book_id] = book_name
+        del borrow_records[book_id]
+        print(f"{book_name} has been returned successfully.")
+    else:
+        print("Invalid Book ID!")
+def view_records():
+    print("\nBorrowing Records:")
+    if not borrow_records:
+        print("No books borrowed yet.")
+    else:
+        for id, name in borrow_records.items():
+            print(f"Book ID {id} -> Borrowed by {name}")
+# Main Menu
+while True:
+    print("\n=== Library Management System ===")
+    print("1. Display Available Books")
+    print("2. Borrow a Book")
+    print("3. Return a Book")
+    print("4. View Borrowing Records")
+    print("5. Exit")
+    choice = input("Enter your choice: ")
+    if choice == "1":
+        display_books()
+    elif choice == "2":
+        borrow_book()
+    elif choice == "3":
+        return_book()
+    elif choice == "4":
+        view_records()
+    elif choice == "5":
+        print("Exiting the system. Goodbye!")
+        break
+    else:
+        print("Invalid choice. Please try again.")

@@ -1,0 +1,121 @@
+class Node:
+    def __init__(self, roll, name, marks):
+        self.roll = roll
+        self.name = name
+        self.marks = marks
+        self.next = None
+class LinkedList:
+    def __init__(self):
+        self.head = None
+    def add_student(self, roll, name, marks):
+        new_node = Node(roll, name, marks)
+        if self.head is None:
+            self.head = new_node
+        else:
+            temp = self.head
+            while temp.next:
+                temp = temp.next
+            temp.next = new_node
+        print("Student added!")
+    def delete_student(self, roll):
+        temp = self.head
+        prev = None
+        while temp:
+            if temp.roll == roll:
+                if prev:
+                    prev.next = temp.next
+                else:
+                    self.head = temp.next
+                print("Student deleted!")
+                return
+            prev = temp
+            temp = temp.next
+        print("Student not found.")
+    def update_student(self, roll, name, marks):
+        temp = self.head
+        while temp:
+            if temp.roll == roll:
+                temp.name = name
+                temp.marks = marks
+                print("Student updated!")
+                return
+            temp = temp.next
+        print("Student not found.")
+    def search_student(self, roll):
+        temp = self.head
+        while temp:
+            if temp.roll == roll:
+                print(f"Found -> Roll: {temp.roll}, Name: {temp.name}, Marks: {temp.marks}")
+                return
+            temp = temp.next
+        print("Student not found.")
+    def display_students(self):
+        if self.head is None:
+            print("No records found.")
+            return
+        temp = self.head
+        print("\nStudent Records:")
+        while temp:
+            print(f"Roll: {temp.roll}, Name: {temp.name}, Marks: {temp.marks}")
+            temp = temp.next
+    def sort_students(self, key="roll", reverse=False):
+        # Convert linked list to list for easy sorting
+        students = []
+        temp = self.head
+        while temp:
+            students.append((temp.roll, temp.name, temp.marks))
+            temp = temp.next
+        if key == "roll":
+            students.sort(key=lambda x: x[0], reverse=reverse)
+        else:
+            students.sort(key=lambda x: x[2], reverse=reverse)
+        # Rebuild linked list
+        self.head = None
+        for roll, name, marks in students:
+            self.add_student(roll, name, marks)
+        print("List sorted successfully!")
+slist = LinkedList()
+while True:
+    print("\n--- Student Record Management ---")
+    print("1. Add Student")
+    print("2. Delete Student")
+    print("3. Update Student")
+    print("4. Search Student")
+    print("5. Display Students")
+    print("6. Sort by Roll No (Asc)")
+    print("7. Sort by Roll No (Desc)")
+    print("8. Sort by Marks (Asc)")
+    print("9. Sort by Marks (Desc)")
+    print("10. Exit")
+    ch = input("Enter choice: ")
+    if ch == '1':
+        roll = int(input("Enter Roll No: "))
+        name = input("Enter Name: ")
+        marks = float(input("Enter Marks: "))
+        slist.add_student(roll, name, marks)
+    elif ch == '2':
+        roll = int(input("Enter Roll No to delete: "))
+        slist.delete_student(roll)
+    elif ch == '3':
+        roll = int(input("Enter Roll No to update: "))
+        name = input("Enter New Name: ")
+        marks = float(input("Enter New Marks: "))
+        slist.update_student(roll, name, marks)
+    elif ch == '4':
+        roll = int(input("Enter Roll No to search: "))
+        slist.search_student(roll)
+    elif ch == '5':
+        slist.display_students()
+    elif ch == '6':
+        slist.sort_students(key="roll", reverse=False)
+    elif ch == '7':
+        slist.sort_students(key="roll", reverse=True)
+    elif ch == '8':
+        slist.sort_students(key="marks", reverse=False)
+    elif ch == '9':
+        slist.sort_students(key="marks", reverse=True)
+    elif ch == '10':
+        print("Exiting... Goodbye!")
+        break
+    else:
+        print("Invalid choice!")

@@ -1,0 +1,45 @@
+call_queue = []
+def addCall(customerID, callTime):
+    call_queue.append((customerID, callTime))
+    print(f"Call from Customer {customerID} added at {callTime} mins.")
+def answerCall():
+    if not isQueueEmpty():
+        call = call_queue.pop(0)
+        print(f"Answering call from Customer {call[0]} (Call time: {call[1]} mins).")
+    else:
+        print("No calls to answer!")
+def viewQueue():
+    if isQueueEmpty():
+        print("Queue is empty.")
+    else:
+        print("\nCurrent Call Queue:")
+        for i, call in enumerate(call_queue, start=1):
+            print(f"{i}. Customer {call[0]} - Call Time: {call[1]} mins")
+def isQueueEmpty():
+    return len(call_queue) == 0
+while True:
+    print("\n--- Call Center Menu ---")
+    print("1. Add Call")
+    print("2. Answer Call")
+    print("3. View Queue")
+    print("4. Check if Queue is Empty")
+    print("5. Exit")
+    choice = input("Enter your choice: ")
+    if choice == "1":
+        cid = input("Enter Customer ID: ")
+        ctime = input("Enter Call Time (in minutes): ")
+        addCall(cid, ctime)
+    elif choice == "2":
+        answerCall()
+    elif choice == "3":
+        viewQueue()
+    elif choice == "4":
+        if isQueueEmpty():
+            print("Queue is empty.")
+        else:
+            print("Queue is not empty.")
+    elif choice == "5":
+        print("Exiting... Goodbye!")
+        break
+    else:
+        print("Invalid choice, try again.")

@@ -1,0 +1,24 @@
+def selection_sort(sal):
+    n = len(sal)
+    for i in range(n):
+        min_index = i
+        for j in range(i + 1, n):
+            if sal[j] < sal[min_index]:
+                min_index = j
+        sal[i], sal[min_index] = sal[min_index], sal[i]
+    return sal
+def bubble_sort(sal):
+    n = len(sal)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if sal[j] > sal[j + 1]:
+                sal[j], sal[j + 1] = sal[j + 1], sal[j]
+    return sal
+sal = [4500,3200,5800,6000,4100,7200,5300]
+print("Original Salaries:", sal)
+selection_sorted = selection_sort(sal.copy())
+print("\nAfter Selection Sort:", selection_sorted)
+print("Top 5 Salaries (Selection Sort):", selection_sorted[-5:][::-1])
+bubble_sorted = bubble_sort(sal.copy())
+print("\nAfter Bubble Sort:", bubble_sorted)
+print("Top 5 Salaries (Bubble Sort):", bubble_sorted[-5:][::-1])

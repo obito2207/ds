@@ -1,0 +1,48 @@
+from collections import deque
+graph_list = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B', 'F'],
+    'F': ['C', 'E']
+}
+def bfs(start):
+    visited = set()
+    q = deque([start])
+    print("BFS Traversal:", end=" ")
+    while q:
+        node = q.popleft()
+        if node not in visited:
+            print(node, end=" ")
+            visited.add(node)
+            q.extend(graph_list[node])
+graph_nodes = ['A', 'B', 'C', 'D', 'E', 'F']
+adj_matrix = [
+    [0,1,1,0,0,0],
+    [1,0,0,1,1,0],
+    [1,0,0,0,0,1],
+    [0,1,0,0,0,0],
+    [0,1,0,0,0,1],
+    [0,0,1,0,1,0]
+]
+def dfs(node, visited):
+    idx = graph_nodes.index(node)
+    print(node, end=" ")
+    visited[idx] = True
+    for i in range(len(adj_matrix[idx])):
+        if adj_matrix[idx][i] == 1 and not visited[i]:
+            dfs(graph_nodes[i], visited)
+print("\n--- Real World Area: City Connections ---")
+print("Cities: A, B, C, D, E, F")
+start_city = input("Enter starting city for BFS: ").upper()
+if start_city in graph_list:
+    bfs(start_city)
+else:
+    print("City not found!")
+start_city = input("\nEnter starting city for DFS: ").upper()
+if start_city in graph_nodes:
+    print("DFS Traversal:", end=" ")
+    dfs(start_city, [False]*len(graph_nodes))
+else:
+    print("City not found!")
